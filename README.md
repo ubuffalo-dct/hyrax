@@ -1,82 +1,27 @@
-# Hyrax: A Digital Repository Framework
+# Hyrax
 
-![Samvera's Hyrax Logo](https://raw.githubusercontent.com/samvera/hyrax/gh-pages/assets/images/hyrax_logo_horizontal_white_background.png)
+This is our Hyrax fork for tweaks to Bibra.
 
-Code: [![Version](https://badge.fury.io/rb/hyrax.png)](http://badge.fury.io/rb/hyrax)
-[![Lint Build Test](https://github.com/samvera/hyrax/actions/workflows/lint-build-test.yml/badge.svg)](https://github.com/samvera/hyrax/actions/workflows/lint-build-test.yml)
+- [Branches](#branches)
+- [Building](#building)
 
-Docs: [![Documentation Status](https://inch-ci.org/github/samvera/hyrax.svg?branch=master)](https://inch-ci.org/github/samvera/hyrax)
-[![API Docs](http://img.shields.io/badge/API-docs-blue.svg)](http://rubydoc.info/gems/hyrax)
-[![Contribution Guidelines](http://img.shields.io/badge/CONTRIBUTING-Guidelines-blue.svg)](./.github/CONTRIBUTING.md)
-[![Apache 2.0 License](http://img.shields.io/badge/APACHE2-license-blue.svg)](./LICENSE)
+## Branches
 
-Jump in: [![Samvera Community Slack](https://img.shields.io/badge/samvera-slack-blueviolet)](https://samvera.slack.com/)
+- 'main' is Samvera Hyrax's main line.
+- 'hyku-7.1.2-stable' is Hyrax from the point that Hyku 7.1.2 (our current pinned version) was built from.
 
-## Table of Contents
 
-* [What is Hyrax?](#what-is-hyrax)
-* [Getting Help and Asking Questions](#getting-help-and-asking-questions)
-* [How to Run the Code](#how-to-run-the-code)
-* [Contribute](#contribute)
-* [Release Process](#release-process)
-* [Deploy](#deploy)
-* [Acknowledgments](#acknowledgments)
-* [License](#license)
+## Building
+Mostly extrapolated from the [Hyrax docs](https://github.com/samvera/hyrax/wiki/Create-New-Application-Based-On-Hyrax-Docker-Image), but we aren't publishing to ghcr yet.
 
-## What is Hyrax?
+```
+export HYRAX_VERSION=v5.2.0 # or desired version
+git checkout hyrax-$HYRAX_VERSION
 
-Hyrax is a [Ruby on Rails Engine](https://guides.rubyonrails.org/engines.html) built by the [Samvera community](https://samvera.org). Hyrax provides a foundation for creating many different digital repository applications.
+docker build --target hyrax-base --tag ghcr.io/ubuffalo-dct/hyrax/hyrax-base:$(git rev-parse HEAD) .
 
-_**Note:** As a Rails Engine, Hyrax is not a web application. To build your digital repository using Hyrax you must mount the Hyrax engine within a Rails application. We call an application that mounts Hyrax a "Hyrax-based application" (or sometimes a "Hyrax Application")._
+docker tag ghcr.io/ubuffalo-dct/hyrax/hyrax-base:$(git rev-parse HEAD) ghcr.io/ubuffalo-dct/hyrax/hyrax-base:$HYRAX_VERSION
 
-Hyrax offers the ability to:
-
-* Create repository object types on demand
-* Deposit content via multiple configurable workflows
-* Describe content with flexible metadata
-* Enable/disable optional features via an administrative dashboard
-* And more (https://hyrax.samvera.org/about/)
-
-## Getting Help and Asking Questions
-
-More detailed documentation about Hyrax is available on the [Hyrax Github Wiki](https://github.com/samvera/hyrax/wiki) but if you have questions or need help, please email the [Samvera community tech list](https://samvera.atlassian.net/wiki/spaces/samvera/pages/1171226735/Samvera+Community+Email+Lists#Samvera-Tech-(15-20-messages-per-week-on-average)) or stop by the #dev channel in the [Samvera community Slack team](https://samvera.atlassian.net/wiki/spaces/samvera/pages/405211682/Getting+Started+in+the+Samvera+Community#Join-the-Samvera-Slack-workspace). You can also get in touch with the [Hyrax Maintenance Working Group](https://samvera.atlassian.net/wiki/spaces/samvera/pages/496632295/Hyrax+Maintenance+Working+Group), including the Hyrax Product Owner and Hyrax Tech Lead.
-
-[Reporting Issues](./.github/SUPPORT.md)
-
-## How to Run the Code
-
-[Run Hyrax Locally Using Docker](./CONTAINERS.md)
-
-Hyrax can also work running prerequisite dependencies separately. The following describe ways to do this:
-* [Developing Your Hyrax-based Application](./documentation/developing-your-hyrax-based-app.md)
-
-## Contribute
-
-We'd love to accept your contributions. Please see our [guide to contributing to Hyrax](./.github/CONTRIBUTING.md).
-
-[Installing Analytics](https://github.com/samvera/hyrax/wiki/Hyrax-Management-Guide#installing-analytics)
-
-## Release Process
-
-See the [release management process](https://github.com/samvera/hyrax/wiki/Release-management-process).
-
-We also have a [Maintenance Policy](./documentation/MAINTENANCE.md).
-
-## Deploy
-
-Steps to deploy a Hyrax-based application to production will vary depending on your particular ecosystem but here are some methods and things to consider:
-* [Hyrax Management Guide](https://github.com/samvera/hyrax/wiki/Hyrax-Management-Guide) (provides guidance for things to keep in mind in production environments)
-* [Helm Chart to deploy Hyrax-based application](./CONTAINERS.md#deploying-to-production) (for cloud-based Kubernetes-style deployments)
-
-## Acknowledgments
-
-This software has been developed by and is brought to you by the Samvera community.  Learn more at the
-[Samvera website](http://samvera.org/).
-
-![Samvera Logo](./samvera-fall-TM3.svg)
-
-This project is tested with Browserstack.
-
-## License
-
-Hyrax is available under [the Apache 2.0 license](LICENSE).
+docker save ghcr.io/ubuffalo-dct/hyrax/hyrax-base:$HYRAX_VERSION | gzip > hyrax-base.$HYRAX_VERSION.tar.gz
+docker load < hyrax-base.$HYRAX_VERSION.tar.gz
+```
